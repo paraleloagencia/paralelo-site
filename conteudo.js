@@ -29,8 +29,8 @@ window.CONTEUDO = {
 
   abertura: {
     rotulo: "Agência de marketing e vendas em Recife",
-    titulo: "Marketing sem vendas é",
-    destaque: "só barulho.",
+    titulo: "Antes de falar da sua marca, a gente",
+    destaque: "escuta você.",
     texto: "A Paralelo cria o seu conteúdo, a sua página e o caminho até a venda. E acompanha tudo do seu lado, não de longe.",
     botoes: [
       { texto: "Ver planos", link: "#planos" },
