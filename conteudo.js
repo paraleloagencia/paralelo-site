@@ -39,40 +39,47 @@ window.CONTEUDO = {
     ]
   },
 
-  // Portfólio de sites. Cada item vira uma tela com as cores do cliente.
+  // Portfólio de sites: uma faixa que passa de lado. A ordem aqui é a ordem na página.
   // Para incluir outro: copie um bloco { ... }, troque os textos, as cores e os arquivos da pasta "sites".
-  // "tela" é a gravação no computador e "celular" é a gravação no celular. Cada .mp4 precisa de um .webp com o mesmo nome.
+  // "celular" é a gravação da tela no celular. O .mp4 precisa de um .webp com o mesmo nome.
+  // Site ainda não aprovado: deixe link vazio (link: ""). O botão "Abrir o site" some e fica só o visual.
   sites: {
-    titulo: "Sites que a gente já criou",
-    texto: "Nenhum saiu de modelo pronto. Cada um começou pela história do negócio.",
+    titulo: "Sites que a gente criou",
+    texto: "Passe para o lado e veja.",
     itens: [
       {
-        cliente: "Julianna Macedo", segmento: "Psicóloga em Olinda", endereco: "julianna-macedo.pages.dev", link: "https://julianna-macedo.pages.dev/",
-        ideia: "Ela carrega os papéis de todo mundo. Você rola, e o peso sai da cabeça.",
-        inclui: ["Abertura que se move com a rolagem", "Triagem curta que chega organizada no WhatsApp", "Dúvidas respondidas antes da primeira conversa"],
-        tela: "sites/julianna", celular: "sites/julianna-celular",
+        cliente: "Julianna Macedo", segmento: "Psicóloga em Olinda", link: "https://julianna-macedo.pages.dev/",
+        ideia: "Você rola, e o peso sai da cabeça dela.",
+        celular: "sites/julianna-celular",
         fundo: "#efe8dd", letra: "#2b1720", botao: "#2b1720", letraBotao: "#ffffff",
         mensagem: "Oi! Vi o site da Julianna Macedo no portfólio da Paralelo e quero um site para o meu negócio."
       },
       {
-        cliente: "Moriá", segmento: "Centro educacional de beleza em Recife", endereco: "moriaeducacional.pages.dev", link: "https://moriaeducacional.pages.dev/",
-        ideia: "O cabelo abre a página. Depois dele, cada pessoa acha o seu curso ou o seu produto.",
-        inclui: ["Cursos, produtos e história no mesmo lugar", "Um WhatsApp para cada assunto", "Espaço pronto para a campanha do mês"],
-        tela: "sites/moria", celular: "sites/moria-celular",
+        cliente: "Brenda Ataíde", segmento: "Unhas · projeto em aprovação", link: "",
+        ideia: "A cliente escolhe o esmalte e a página inteira muda de cor.",
+        celular: "sites/brenda-celular",
+        fundo: "#d1006b", letra: "#ffffff", botao: "#ffffff", letraBotao: "#8f0049",
+        mensagem: "Oi! Vi o projeto da Brenda Ataíde no portfólio da Paralelo e quero um site para o meu negócio."
+      },
+      {
+        cliente: "Moriá", segmento: "Centro educacional de beleza em Recife", link: "https://moriaeducacional.pages.dev/",
+        ideia: "Cada pessoa acha o seu curso e chama no WhatsApp certo.",
+        celular: "sites/moria-celular",
         fundo: "#b7d3b3", letra: "#17301f", botao: "#17301f", letraBotao: "#ffffff",
         mensagem: "Oi! Vi o site da Moriá no portfólio da Paralelo e quero um site para o meu negócio."
       },
       {
-        cliente: "Mulheres por Inteiro", segmento: "Encontros para mulheres", endereco: "julianna-macedo.pages.dev/mulheres", link: "https://julianna-macedo.pages.dev/mulheres/",
-        ideia: "A página começa com uma mulher sozinha e termina com ela na roda.",
-        inclui: ["Próxima edição sempre em destaque", "Vídeos dos encontros que já aconteceram", "Inscrição pelo WhatsApp com mensagem pronta"],
-        tela: "sites/mulheres", celular: "sites/mulheres-celular",
-        fundo: "#2a0f2c", letra: "#f6d9c5", botao: "#eeb796", letraBotao: "#2a0f2c",
+        cliente: "Mulheres por Inteiro", segmento: "Encontros para mulheres", link: "https://julianna-macedo.pages.dev/mulheres/",
+        ideia: "Começa com uma mulher sozinha e termina com ela na roda.",
+        celular: "sites/mulheres-celular",
+        fundo: "#3a1440", letra: "#f6d9c5", botao: "#eeb796", letraBotao: "#2a0f2c",
         mensagem: "Oi! Vi o site do Mulheres por Inteiro no portfólio da Paralelo e quero uma página para o meu projeto."
       }
     ],
+    // telas que se alternam no celular da abertura
+    abertura: ["sites/brenda-celular", "sites/julianna-celular", "sites/moria-celular", "sites/mulheres-celular"],
     abrir: "Abrir o site",
-    botao: "Quero um site assim"
+    botao: "Quero um assim"
   },
 
   como: {

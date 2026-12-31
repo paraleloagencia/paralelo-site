@@ -24,10 +24,10 @@
 <link rel="preload" as="image" href="cena/abraco.webp">
 <style>
 /* VOICE: direta, humana, de quem trabalha junto
-   IDEA: a página troca de roupa para cada cliente. Os sites criados tomam a tela inteira, com as cores deles
+   IDEA: a página troca de roupa para cada cliente. Os sites criados passam de lado, cada um com as cores dele
    PICTURE: Alex e Samanta em massinha apresentam; o trabalho real é o protagonista
    COLOUR and TYPE: grafite #2F2F2F, preto, branco quente e amarelo #E6AC1D; Montserrat 800/600/400
-   LAYOUT: grafite, telas dos clientes empilhadas, grafite, planos no claro, grafite */
+   LAYOUT: grafite, faixa lateral colorida, grafite, planos no claro, grafite */
 :root{color-scheme:dark;--bg:#2f2f2f;--bg2:#272727;--ink:#f4f1ea;--muted:#bdb8ae;--y:#e6ac1d;--line:#474747;--gap:clamp(28px,6vw,88px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -77,17 +77,17 @@ p{margin:0}
 .hero .wrap{display:grid;gap:14px;width:100%}
 .hero h1{font-size:clamp(34px,9.6vw,44px)}
 .hero h1 em{font-style:normal;color:var(--y)}
-.palco{position:relative;display:grid;justify-items:center}
-.palco .cena{--ar:4/3;width:min(80%,280px);margin-top:-8px;z-index:1}
-.palco .cena video,.palco .cena img{object-position:50% 51%}
-.vitral{position:relative;width:min(84%,300px)}
-.vitral .tela{aspect-ratio:16/10}
-.vitral .tela img{position:absolute;inset:0;animation:troca 12s infinite;opacity:0}
-.vitral .tela img:nth-child(1){opacity:1}
-.vitral .tela img:nth-child(2){animation-delay:4s}
-.vitral .tela img:nth-child(3){animation-delay:8s}
-.vitral .tela img:nth-child(1){animation-delay:0s}
-@keyframes troca{0%{opacity:0}5%,33%{opacity:1}39%,100%{opacity:0}}
+/* os dois e o celular, lado a lado */
+.palco{display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.palco .cena{--ar:10/12;flex:0 1 210px;width:auto;margin:0}
+.palco .cena video,.palco .cena img{object-position:50% 92%}
+.palco .fone{flex:0 0 122px;margin-bottom:12px}
+.vitral img{position:absolute;inset:0;opacity:0;animation:troca 14s infinite}
+.vitral img:nth-child(1){opacity:1}
+.vitral img:nth-child(2){animation-delay:3.5s}
+.vitral img:nth-child(3){animation-delay:7s}
+.vitral img:nth-child(4){animation-delay:10.5s}
+@keyframes troca{0%{opacity:0}4%,28%{opacity:1}33%,100%{opacity:0}}
 @media(max-width:899px){
   .hero .txt{display:contents}
   .hero .eyebrow{order:1;margin:0}
@@ -100,61 +100,59 @@ p{margin:0}
 }
 @media(min-width:900px){
   .hero{min-height:min(100svh,900px);display:grid;align-items:center;padding:92px 0 40px}
-  .hero .wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1280px}
-  .hero h1{font-size:clamp(44px,5.1vw,74px)}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1280px}
+  .hero h1{font-size:clamp(42px,4.7vw,68px)}
   .hero .lead{font-size:19px;margin-top:22px}
   .hero .acts{margin-top:30px}
-  .vitral{width:min(100%,58svh,520px)}
-  .palco .cena{--ar:1/1;width:min(92%,50svh,450px);margin-top:-4px}
-  .palco .cena video,.palco .cena img{object-position:50% 68%}
+  .palco{gap:8px}
+  .palco .cena{flex:0 1 400px}
+  .palco .fone{flex:0 0 clamp(190px,17vw,236px);margin-bottom:26px}
 }
 
-/* moldura das telas */
-.janela{border-radius:14px;overflow:hidden;background:#1b1b1b;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
-.barra{display:flex;align-items:center;gap:12px;height:30px;padding:0 14px;color:#c9c4ba;font-size:12px;font-weight:600}
-.barra::before{content:"";flex:none;width:14px;height:2px;background:var(--y);box-shadow:0 5px 0 var(--y),0 -5px 0 var(--y)}
-.barra span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tela{position:relative;overflow:hidden;background:#222}
+/* celular com a tela do site */
+.fone{border-radius:26px;padding:5px;background:#141414;box-shadow:0 26px 46px -14px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14)}
+.tela{position:relative;overflow:hidden;background:#222;aspect-ratio:390/844;border-radius:21px}
 .tela img,.tela video{width:100%;height:100%;object-fit:cover;object-position:top}
 .tela video{position:absolute;inset:0;opacity:0;transition:opacity .4s}
 .tela.on video{opacity:1}
 
-/* sites criados: cada cliente toma a tela com as suas cores */
-.sites-cab{max-width:1280px;padding-block:clamp(36px,5vw,72px) clamp(32px,4vw,56px)}
-.sites-cab h2{font-size:clamp(34px,6vw,76px)}
-.caso{background:var(--f);color:var(--l);border-radius:28px 28px 0 0;margin-top:-28px;padding:44px 0 76px;position:relative}
-.caso:first-child{margin-top:0}
-.caso .wrap{display:grid;gap:30px;align-items:center;max-width:1280px}
-.caso h3{font-size:clamp(32px,4.2vw,58px)}
-.caso .seg{font-weight:600;font-size:15px;margin-top:10px}
-.caso .ideia{font-size:clamp(19px,1.7vw,24px);line-height:1.4;font-weight:600;margin-top:22px;max-width:26ch;text-wrap:pretty}
-.caso ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
-.caso li{padding-left:28px;position:relative}
-.caso li::before{content:"";position:absolute;left:0;top:.68em;width:14px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
-.caso .acts{margin-top:28px}
-.caso .btn{background:var(--b);color:var(--bl)}
-.caso .btn:hover{box-shadow:0 12px 26px -8px var(--b)}
+/* sites criados: faixa que passa de lado */
+.sites{padding:clamp(40px,5vw,72px) 0 clamp(24px,4vw,56px)}
+.sites-cab{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.sites-cab .lead{margin-top:10px}
+.setas{display:none;gap:10px;flex:none}
+.setas button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s,opacity .2s}
+.setas button:hover{border-color:var(--y);color:var(--y)}
+.setas button:disabled{opacity:.3;cursor:default;border-color:var(--ink);color:var(--ink)}
+.setas svg{width:22px;height:22px}
+.faixa{--lado:calc(max(5vw,18px) + max(0px,(100vw - 1180px)/2));display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--lado);padding:18px var(--lado) 6px;scrollbar-width:none}
+.faixa::-webkit-scrollbar{display:none}
+.caso{flex:0 0 min(80vw,320px);scroll-snap-align:start;background:var(--f);color:var(--l);border-radius:28px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.caso .fone{width:min(46%,150px);margin-inline:auto}
+.caso>div:last-child{display:flex;flex-direction:column;flex:1}
+.caso h3{font-size:25px}
+.caso .seg{font-weight:600;font-size:14px;margin-top:6px}
+.caso .ideia{margin-top:10px;line-height:1.45;text-wrap:pretty}
+.caso .acts{margin-top:auto;padding-top:14px;gap:8px}
+.caso .btn{background:var(--b);color:var(--bl);flex:1 1 auto;padding-inline:14px;font-size:15px;white-space:nowrap}
+.caso .btn:hover{box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}
 .caso .btn.ghost{background:transparent;color:var(--l);box-shadow:inset 0 0 0 2px var(--l)}
-.caso .btn:focus-visible,.caso a:focus-visible{outline-color:var(--l)}
-.telas{position:relative;display:block;padding:0 9% 34px 0;text-decoration:none}
-.telas .tela{aspect-ratio:16/10}
-.fone{position:absolute;right:0;bottom:0;width:27%;border-radius:clamp(14px,2vw,26px);padding:clamp(3px,.5vw,6px);background:#161616;box-shadow:0 26px 46px -14px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transition:transform .4s}
-.fone .tela{aspect-ratio:390/844;border-radius:clamp(11px,1.6vw,20px)}
-.telas .janela{transition:transform .4s}
-.telas:hover .janela{transform:translateY(-6px)}
-.telas:hover .fone{transform:translateY(-14px)}
-@media(max-width:899px){.telas{order:-1;padding-right:12%}.fone{width:34%}}
+.caso .btn:focus-visible{outline-color:var(--l);outline-offset:-6px}
+.faixa:focus-visible{outline:3px solid var(--y);outline-offset:-3px}
+.trilho{height:6px;border-radius:3px;background:var(--line);margin-top:20px;overflow:hidden}
+.trilho i{display:block;height:100%;border-radius:3px;background:var(--y);transform-origin:left;width:25%}
 @media(min-width:900px){
-  .caso{border-radius:44px 44px 0 0;margin-top:-44px;padding:72px 0 116px}
-  .caso .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);gap:clamp(32px,4.5vw,72px)}
-  .caso:nth-child(even) .telas{order:-1;padding:0 0 34px 9%}
-  .caso:nth-child(even) .wrap{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
-  .caso:nth-child(even) .fone{right:auto;left:0}
+  .setas{display:flex}
+  .faixa{gap:22px}
+  .caso{flex-basis:640px;flex-direction:row;align-items:center;gap:36px;padding:36px 40px;border-radius:36px}
+  .caso .fone{width:232px;margin:0;flex:none}
+  .caso>div:last-child{flex:1;align-self:center}
+  .caso h3{font-size:36px}
+  .caso .ideia{font-size:20px;margin-top:18px}
+  .caso .acts{margin-top:10px}
+  .caso .btn{flex:0 0 auto;padding-inline:22px}
 }
-/* as telas se empilham ao rolar, quando cabem na janela */
-@media(min-width:1100px) and (min-height:760px){.caso{position:sticky;top:0;min-height:100svh;display:grid;align-items:center}}
-.pos-casos{position:relative;background:var(--bg);border-radius:44px 44px 0 0;margin-top:-44px}
-@media(max-width:899px){.vitrine .cab .cena{display:none}.pos-casos{border-radius:28px 28px 0 0;margin-top:-28px}}
+@media(max-width:899px){.vitrine .cab .cena{display:none}.caso .acts{flex-wrap:nowrap;gap:6px}.caso .btn{padding-inline:8px;font-size:14px}}
 
 /* seções */
 .sec{padding:clamp(56px,8vw,112px) 0}
@@ -284,7 +282,7 @@ footer a{color:var(--y);font-weight:600}
 
 @media(max-width:899px){.float{width:56px;height:56px;padding:0}.float svg{width:28px;height:28px}.float span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.apartir b{font-size:36px}}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rev{opacity:1;transform:none;transition:none}.vitral .tela img{animation:none}.fone,.janela{transition:none}.float,.top,.btn,.plano{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rev{opacity:1;transform:none;transition:none}.vitral img{animation:none}.float,.top,.btn,.plano{transition:none}}
 </style>
 </head>
 <body>
@@ -309,21 +307,27 @@ footer a{color:var(--y);font-weight:600}
       <noscript><p class="lead"><a href="https://wa.me/5581991795866">Falar com a Paralelo no WhatsApp</a></p></noscript>
     </div>
     <div class="palco">
-      <div class="janela vitral" aria-hidden="true"><div class="barra"><span>feito pela Paralelo</span></div><div class="tela" id="vitral"></div></div>
       <figure class="cena" data-cena="abraco"></figure>
+      <div class="fone" aria-hidden="true"><div class="tela vitral" id="vitral"></div></div>
     </div>
   </div>
 </section>
 
 <section class="sites" id="sites">
   <div class="wrap sites-cab">
-    <h2 id="st-titulo"></h2>
-    <p class="lead" id="st-texto"></p>
+    <div>
+      <h2 id="st-titulo"></h2>
+      <p class="lead" id="st-texto"></p>
+    </div>
+    <div class="setas">
+      <button type="button" id="volta" aria-label="Site anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="vai" aria-label="Próximo site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
-  <div id="casos"></div>
+  <div class="faixa" id="casos" tabindex="0" role="region" aria-label="Sites criados pela Paralelo"></div>
+  <div class="wrap"><div class="trilho" aria-hidden="true"><i id="trilho"></i></div></div>
 </section>
 
-<div class="pos-casos">
 <section class="sec esq vitrine" id="vitrine">
   <div class="wrap">
     <div class="cab">
@@ -421,7 +425,6 @@ footer a{color:var(--y);font-weight:600}
     </div>
   </div>
 </section>
-</div>
 </main>
 
 <footer>
@@ -470,15 +473,25 @@ footer a{color:var(--y);font-weight:600}
 
   // sites criados
   const S = C.sites;
-  $('vitral').innerHTML = S.itens.map((x, i) => `<img src="${esc(x.tela)}.webp" alt="" width="1120" height="700"${i ? ' loading="lazy"' : ''}>`).join('');
+  $('vitral').innerHTML = S.abertura.map(x => `<img src="${esc(x)}.webp" alt="" width="390" height="844">`).join('');
   $('st-titulo').textContent = S.titulo; $('st-texto').textContent = S.texto;
-  const tela = (arq, w, h) => `<div class="tela" data-video="${esc(arq)}.mp4"><img src="${esc(arq)}.webp" alt="" width="${w}" height="${h}" loading="lazy"></div>`;
   $('casos').innerHTML = S.itens.map(x =>
-    `<article class="caso" style="--f:${esc(x.fundo)};--l:${esc(x.letra)};--b:${esc(x.botao)};--bl:${esc(x.letraBotao)}"><div class="wrap">
-      <div><h3>${esc(x.cliente)}</h3><p class="seg">${esc(x.segmento)}</p><p class="ideia">${esc(x.ideia)}</p><ul>${x.inclui.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="acts"><a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="${esc(S.abrir)}: ${esc(x.cliente)}">${esc(S.abrir)}</a><a class="btn ghost" href="${wa(x.mensagem)}" target="_blank" rel="noopener">${esc(S.botao)}</a></div></div>
-      <a class="telas" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="Site ${esc(x.cliente)} no computador e no celular. Abrir em outra aba"><div class="janela"><div class="barra"><span>${esc(x.endereco)}</span></div>${tela(x.tela, 1120, 700)}</div><div class="fone">${tela(x.celular, 390, 844)}</div></a>
-    </div></article>`).join('');
+    `<article class="caso" style="--f:${esc(x.fundo)};--l:${esc(x.letra)};--b:${esc(x.botao)};--bl:${esc(x.letraBotao)}">
+      <div class="fone"><div class="tela" data-video="${esc(x.celular)}.mp4"><img src="${esc(x.celular)}.webp" alt="Site ${esc(x.cliente)} no celular" width="390" height="844" loading="lazy"></div></div>
+      <div><h3>${esc(x.cliente)}</h3><p class="seg">${esc(x.segmento)}</p><p class="ideia">${esc(x.ideia)}</p>
+      <div class="acts">${x.link ? `<a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="${esc(S.abrir)}: ${esc(x.cliente)}">${esc(S.abrir)}</a>` : ''}<a class="btn${x.link ? ' ghost' : ''}" href="${wa(x.mensagem)}" target="_blank" rel="noopener">${esc(S.botao)}</a></div></div>
+    </article>`).join('');
+  const faixa = $('casos'), barra = $('trilho');
+  const passo = d => { const c = faixa.children; faixa.scrollBy({ left: d * (c[1].offsetLeft - c[0].offsetLeft), behavior: reduz ? 'auto' : 'smooth' }); };
+  $('volta').addEventListener('click', () => passo(-1));
+  $('vai').addEventListener('click', () => passo(1));
+  function medir() {
+    const max = faixa.scrollWidth - faixa.clientWidth, p = max > 0 ? Math.min(1, Math.max(0, faixa.scrollLeft / max)) : 0;
+    barra.style.transform = `translateX(${p * 300}%)`;
+    $('volta').disabled = p < .01; $('vai').disabled = p > .99;
+  }
+  faixa.addEventListener('scroll', medir, { passive: true });
+  addEventListener('resize', medir); medir();
 
   // como
   $('como-titulo').textContent = C.como.titulo;
@@ -588,9 +601,8 @@ footer a{color:var(--y);font-weight:600}
     });
   }
 
-  // gravações dos sites: só carregam perto da tela. No celular toca só a do aparelho, para gastar menos internet
+  // gravações dos sites: só carregam perto da tela. Toca só a que está na tela
   if (!reduz) {
-    const largo = matchMedia('(min-width:900px)').matches;
     const it = new IntersectionObserver(es => es.forEach(e => {
       const t = e.target; let v = t.querySelector('video');
       if (!e.isIntersecting) { if (v) v.pause(); return; }
@@ -601,8 +613,8 @@ footer a{color:var(--y);font-weight:600}
         v.src = t.dataset.video; t.append(v);
       }
       const r = v.play(); if (r && r.catch) r.catch(() => {});
-    }), { rootMargin: '80px 0px' });
-    document.querySelectorAll(largo ? '[data-video]' : '.fone [data-video]').forEach(t => it.observe(t));
+    }), { threshold: .4 });
+    document.querySelectorAll('[data-video]').forEach(t => it.observe(t));
   }
 
   // entrada suave dos blocos
@@ -619,7 +631,8 @@ footer a{color:var(--y);font-weight:600}
   function onScroll() {
     ticking = false;
     fl.classList.toggle('show', hero.getBoundingClientRect().bottom < innerHeight * 0.4);
-    fl.classList.toggle('fim', ct.getBoundingClientRect().top < innerHeight * 0.6);
+    const fx = $('casos').getBoundingClientRect(); // some onde já há botão de WhatsApp na tela
+    fl.classList.toggle('fim', ct.getBoundingClientRect().top < innerHeight * 0.6 || (fx.top < innerHeight * 0.8 && fx.bottom > innerHeight * 0.3));
     top.classList.toggle('solid', scrollY > 30);
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
