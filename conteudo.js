@@ -29,10 +29,10 @@ window.CONTEUDO = {
 
   // O título também está escrito no index.html (para o Google). Se mudar aqui, mude lá.
   abertura: {
-    rotulo: "Agência em Recife",
+    rotulo: "Criação de sites em Recife",
     titulo: "Seu site, seus vídeos e suas vendas",
     destaque: "na mesma direção.",
-    texto: "A gente cria a sua página, grava o seu conteúdo e acompanha a conversa até virar venda. Tudo do seu lado, não de longe.",
+    texto: "A gente cria o seu site, grava o seu conteúdo e acompanha a conversa até virar venda. Tudo do seu lado, não de longe.",
     botoes: [
       { texto: "Falar no WhatsApp", mensagem: "Oi! Vi o site da Paralelo e quero conversar sobre o meu negócio." },
       { texto: "Ver os sites", link: "#sites" }
@@ -55,7 +55,7 @@ window.CONTEUDO = {
         mensagem: "Oi! Vi o site da Julianna Macedo no portfólio da Paralelo e quero um site para o meu negócio."
       },
       {
-        cliente: "Brenda Ataíde", segmento: "Unhas · projeto em aprovação", link: "",
+        cliente: "Brenda Ataíde", segmento: "Unhas em Paulista", link: "",
         ideia: "A cliente escolhe o esmalte e a página inteira muda de cor.",
         celular: "sites/brenda-celular",
         fundo: "#d1006b", letra: "#ffffff", botao: "#ffffff", letraBotao: "#8f0049",
@@ -73,11 +73,9 @@ window.CONTEUDO = {
         ideia: "Começa com uma mulher sozinha e termina com ela na roda.",
         celular: "sites/mulheres-celular",
         fundo: "#3a1440", letra: "#f6d9c5", botao: "#eeb796", letraBotao: "#2a0f2c",
-        mensagem: "Oi! Vi o site do Mulheres por Inteiro no portfólio da Paralelo e quero uma página para o meu projeto."
+        mensagem: "Oi! Vi o site do Mulheres por Inteiro no portfólio da Paralelo e quero um site para o meu projeto."
       }
     ],
-    // telas que se alternam no celular da abertura
-    abertura: ["sites/brenda-celular", "sites/julianna-celular", "sites/moria-celular", "sites/mulheres-celular"],
     abrir: "Abrir o site",
     botao: "Quero um assim"
   },
@@ -87,7 +85,7 @@ window.CONTEUDO = {
     texto: "Post bonito sem estratégia não enche agenda. Por isso a gente cuida das três partes, junto com você.",
     passos: [
       { titulo: "A gente olha o seu negócio", texto: "Antes de criar qualquer coisa, entende o que você vende, para quem e o que já está funcionando." },
-      { titulo: "Grava e cria com você", texto: "Vai até o seu negócio, grava e transforma isso em Reels, carrosséis e na sua página." },
+      { titulo: "Grava e cria com você", texto: "Vai até o seu negócio, grava e transforma isso em Reels, carrosséis e no seu site." },
       { titulo: "Acompanha o que vira venda", texto: "Olha as conversas e os números junto com você e ajusta o caminho todo mês." }
     ]
   },
@@ -107,18 +105,18 @@ window.CONTEUDO = {
 
   vitrine: {
     titulo: "Quem te procura no Google encontra o quê?",
-    texto: "Muita gente conhece seu negócio pelo Instagram e vai embora antes de chamar. A Vitrine é o site que a gente cria para você, com o que a pessoa precisa para decidir: o que você faz, seus trabalhos, onde te encontrar e um botão direto para o seu WhatsApp.",
+    texto: "Muita gente conhece seu negócio pelo Instagram e vai embora antes de chamar. A gente cria o seu site com o que a pessoa precisa para decidir: o que você faz, seus trabalhos, onde te encontrar e um botão direto para o seu WhatsApp.",
     inclui: [
       "Um site com a cara da sua marca, com animação quando combinar com o seu negócio",
       "Seu perfil no Google criado ou arrumado, para você aparecer nas buscas da sua região",
       "Botões de WhatsApp com mensagem pronta, para a pessoa chamar sem pensar duas vezes",
-      "A campanha do mês atualizada na página, todo mês"
+      "A campanha do mês atualizada no site, todo mês"
     ],
-    prova: "Você está dentro de uma Vitrine agora.",
-    provaTexto: "Esta página foi feita pela Paralelo, do desenho à animação. A do seu negócio vai ter a sua cara, não a nossa.",
-    botao: "Quero uma Vitrine",
-    mensagem: "Oi! Vi o site da Paralelo e quero uma Vitrine para o meu negócio.",
-    presente: "No plano Ponto de Partida, a Vitrine vem de presente."
+    prova: "Você está dentro de um site nosso agora.",
+    provaTexto: "Este aqui foi feito pela Paralelo, do desenho à animação. O do seu negócio vai ter a sua cara, não a nossa.",
+    botao: "Quero um site",
+    mensagem: "Oi! Vi o site da Paralelo e quero um site para o meu negócio.",
+    presente: "No plano Ponto de Partida, o site vem de presente."
   },
 
   planos: {
@@ -132,7 +130,7 @@ window.CONTEUDO = {
         nome: "Ponto de Partida",
         selo: "Site de presente",
         frase: "Para começar a postar com estratégia.",
-        inclui: ["Análise do seu perfil", "1 dia de gravação por mês", "4 Reels e 4 carrosséis", "Vitrine, o seu site, de presente"],
+        inclui: ["Análise do seu perfil", "1 dia de gravação por mês", "4 Reels e 4 carrosséis", "Criação do seu site, de presente"],
         botao: "Perguntar o valor",
         mensagem: "Oi! Vi o plano Ponto de Partida no site da Paralelo e quero saber o valor e como funciona."
       },
@@ -140,7 +138,7 @@ window.CONTEUDO = {
         nome: "Lado a Lado",
         selo: "",
         frase: "Conteúdo e venda andando juntos.",
-        inclui: ["1 dia de gravação por mês", "8 Reels e 8 carrosséis", "Roteiro de stories toda semana", "Consultoria mensal e revisão das suas conversas", "Vitrine, o seu site, incluída"],
+        inclui: ["1 dia de gravação por mês", "8 Reels e 8 carrosséis", "Roteiro de stories toda semana", "Consultoria mensal e revisão das suas conversas", "Criação do seu site, incluída"],
         botao: "Perguntar o valor",
         mensagem: "Oi! Vi o plano Lado a Lado no site da Paralelo e quero saber o valor e como funciona."
       },
@@ -148,7 +146,7 @@ window.CONTEUDO = {
         nome: "Na Mesma Direção",
         selo: "Poucas vagas",
         frase: "A gente assume suas redes e acompanha sua venda toda semana.",
-        inclui: ["Suas redes completas: posts, stories, comentários e direct", "2 dias de gravação por mês", "12 Reels e 12 carrosséis", "Mentoria de vendas toda semana", "Vitrine, o seu site, incluída"],
+        inclui: ["Suas redes completas: posts, stories, comentários e direct", "2 dias de gravação por mês", "12 Reels e 12 carrosséis", "Mentoria de vendas toda semana", "Criação do seu site, incluída"],
         botao: "Perguntar se tem vaga",
         mensagem: "Oi! Vi o plano Na Mesma Direção no site da Paralelo e quero saber se ainda tem vaga para o meu negócio."
       }
@@ -168,7 +166,7 @@ window.CONTEUDO = {
       { p: "Quanto você quer passar para a gente?", r: ["Só o conteúdo", "O conteúdo e ajuda na venda", "Tudo, quero focar no meu negócio"] }
     ],
     resultado: "O plano que combina com você é",
-    extraVitrine: "E a Vitrine vai ajudar o seu negócio a ser encontrado.",
+    extraVitrine: "E o site vai ajudar o seu negócio a ser encontrado.",
     botao: "Falar sobre esse plano",
     refazer: "Refazer o teste"
   },
@@ -187,7 +185,7 @@ window.CONTEUDO = {
     { p: "Por que a permanência mínima é de 3 meses?", r: "Porque conteúdo e venda precisam de tempo. No primeiro mês a gente conhece o seu negócio e testa. No segundo e no terceiro, ajusta pelo que funcionou." },
     { p: "Vocês atendem onde?", r: "Recife e região metropolitana, com gravação no seu negócio. A estratégia e o acompanhamento também acontecem online." },
     { p: "Quem paga os anúncios?", r: "Você, direto para a Meta, no seu cartão e na sua conta. A gente cuida da gestão. Quanto investir é decisão sua." },
-    { p: "E se eu cancelar a Vitrine?", r: "A página sai do ar depois de um aviso. Seu domínio e seu perfil no Google continuam seus." },
+    { p: "E se eu cancelar o site?", r: "Ele sai do ar depois de um aviso. Seu domínio e seu perfil no Google continuam seus." },
     { p: "Preciso aparecer nos vídeos?", r: "Não é obrigatório. A gente grava o seu trabalho, o seu espaço e a sua equipe. Se você quiser aparecer, a gente te ajuda a ficar à vontade na frente da câmera." }
   ],
 
@@ -199,7 +197,7 @@ window.CONTEUDO = {
     area: "Atendemos Recife e região metropolitana."
   },
 
-  rodape: { assinatura: "Esta página foi criada pela Paralelo.", link: "Quero uma assim", mensagem: "Oi! Vi o site da Paralelo e quero uma página assim para o meu negócio." },
+  rodape: { assinatura: "Este site foi criado pela Paralelo.", link: "Quero um assim", mensagem: "Oi! Vi o site da Paralelo e quero um site assim para o meu negócio." },
 
   botaoFlutuante: { texto: "WhatsApp", mensagem: "Oi! Estou no site da Paralelo e queria tirar uma dúvida." }
 };
