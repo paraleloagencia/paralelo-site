@@ -7,9 +7,9 @@ window.CONTEUDO = {
   slogan: "Ao seu lado, na mesma direção.",
 
   menu: [
+    { texto: "Sites", link: "#sites" },
+    { texto: "Vídeos", link: "#videos" },
     { texto: "Como funciona", link: "#como" },
-    { texto: "Trabalhos", link: "#trabalhos" },
-    { texto: "Vitrine", link: "#vitrine" },
     { texto: "Planos", link: "#planos" },
     { texto: "Quem somos", link: "#quem-somos" }
   ],
@@ -27,62 +27,94 @@ window.CONTEUDO = {
   },
 
 
+  // O título também está escrito no index.html (para o Google). Se mudar aqui, mude lá.
   abertura: {
-    rotulo: "Agência de marketing e vendas em Recife",
-    titulo: "Antes de falar da sua marca, a gente",
-    destaque: "escuta você.",
-    texto: "A Paralelo cria o seu conteúdo, a sua página e o caminho até a venda. E acompanha tudo do seu lado, não de longe.",
+    rotulo: "Agência em Recife",
+    titulo: "Seu site, seus vídeos e suas vendas",
+    destaque: "na mesma direção.",
+    texto: "A gente cria a sua página, grava o seu conteúdo e acompanha a conversa até virar venda. Tudo do seu lado, não de longe.",
     botoes: [
-      { texto: "Ver planos", link: "#planos" },
-      { texto: "Falar no WhatsApp", mensagem: "Oi! Vi o site da Paralelo e quero conversar sobre o meu negócio." }
+      { texto: "Falar no WhatsApp", mensagem: "Oi! Vi o site da Paralelo e quero conversar sobre o meu negócio." },
+      { texto: "Ver os sites", link: "#sites" }
     ]
   },
 
+  // Portfólio de sites. Cada item vira uma tela com as cores do cliente.
+  // Para incluir outro: copie um bloco { ... }, troque os textos, as cores e os arquivos da pasta "sites".
+  // "tela" é a gravação no computador e "celular" é a gravação no celular. Cada .mp4 precisa de um .webp com o mesmo nome.
+  sites: {
+    titulo: "Sites que a gente já criou",
+    texto: "Nenhum saiu de modelo pronto. Cada um começou pela história do negócio.",
+    itens: [
+      {
+        cliente: "Julianna Macedo", segmento: "Psicóloga em Olinda", endereco: "julianna-macedo.pages.dev", link: "https://julianna-macedo.pages.dev/",
+        ideia: "Ela carrega os papéis de todo mundo. Você rola, e o peso sai da cabeça.",
+        inclui: ["Abertura que se move com a rolagem", "Triagem curta que chega organizada no WhatsApp", "Dúvidas respondidas antes da primeira conversa"],
+        tela: "sites/julianna", celular: "sites/julianna-celular",
+        fundo: "#efe8dd", letra: "#2b1720", botao: "#2b1720", letraBotao: "#ffffff",
+        mensagem: "Oi! Vi o site da Julianna Macedo no portfólio da Paralelo e quero um site para o meu negócio."
+      },
+      {
+        cliente: "Moriá", segmento: "Centro educacional de beleza em Recife", endereco: "moriaeducacional.pages.dev", link: "https://moriaeducacional.pages.dev/",
+        ideia: "O cabelo abre a página. Depois dele, cada pessoa acha o seu curso ou o seu produto.",
+        inclui: ["Cursos, produtos e história no mesmo lugar", "Um WhatsApp para cada assunto", "Espaço pronto para a campanha do mês"],
+        tela: "sites/moria", celular: "sites/moria-celular",
+        fundo: "#b7d3b3", letra: "#17301f", botao: "#17301f", letraBotao: "#ffffff",
+        mensagem: "Oi! Vi o site da Moriá no portfólio da Paralelo e quero um site para o meu negócio."
+      },
+      {
+        cliente: "Mulheres por Inteiro", segmento: "Encontros para mulheres", endereco: "julianna-macedo.pages.dev/mulheres", link: "https://julianna-macedo.pages.dev/mulheres/",
+        ideia: "A página começa com uma mulher sozinha e termina com ela na roda.",
+        inclui: ["Próxima edição sempre em destaque", "Vídeos dos encontros que já aconteceram", "Inscrição pelo WhatsApp com mensagem pronta"],
+        tela: "sites/mulheres", celular: "sites/mulheres-celular",
+        fundo: "#2a0f2c", letra: "#f6d9c5", botao: "#eeb796", letraBotao: "#2a0f2c",
+        mensagem: "Oi! Vi o site do Mulheres por Inteiro no portfólio da Paralelo e quero uma página para o meu projeto."
+      }
+    ],
+    abrir: "Abrir o site",
+    botao: "Quero um site assim"
+  },
+
   como: {
-    capitulo: "Como funciona",
-    titulo: "Do seu perfil até a venda",
+    titulo: "Antes de falar da sua marca, a gente escuta você.",
     texto: "Post bonito sem estratégia não enche agenda. Por isso a gente cuida das três partes, junto com você.",
     passos: [
-      { titulo: "A gente olha o seu negócio.", texto: "Antes de criar qualquer coisa, entende o que você vende, para quem e o que já está funcionando." },
-      { titulo: "Grava e cria com você.", texto: "Vai até o seu negócio, grava e transforma isso em Reels, carrosséis e na sua página." },
-      { titulo: "Acompanha o que vira venda.", texto: "Olha as conversas e os números junto com você e ajusta o caminho todo mês." }
+      { titulo: "A gente olha o seu negócio", texto: "Antes de criar qualquer coisa, entende o que você vende, para quem e o que já está funcionando." },
+      { titulo: "Grava e cria com você", texto: "Vai até o seu negócio, grava e transforma isso em Reels, carrosséis e na sua página." },
+      { titulo: "Acompanha o que vira venda", texto: "Olha as conversas e os números junto com você e ajusta o caminho todo mês." }
     ]
   },
 
   trabalhos: {
-    capitulo: "Trabalhos",
-    titulo: "Feito pela Paralelo",
-    texto: "Alguns projetos recentes, de negócios daqui. Toque para assistir com som.",
+    titulo: "Vídeos que a gente gravou",
+    texto: "Negócios daqui, gravados no lugar deles. Toque para assistir com som.",
     itens: [
       { cliente: "Principia", segmento: "Cosméticos", feito: "Cobertura de evento de lançamento", video: "video/principia.mp4", capa: "img/capa-principia.jpg" },
       { cliente: "Moriá", segmento: "Escola de beleza", feito: "Vídeo de apresentação da escola com a Ana Célia", video: "video/moria.mp4", capa: "img/capa-moria.jpg" },
       { cliente: "Bendita Casa", segmento: "Confeitaria", feito: "Campanha de Dia dos Pais", video: "video/bendita.mp4", capa: "img/capa-bendita.jpg" },
-      { cliente: "Juliana Macedo", segmento: "Psicóloga", feito: "Reels de posicionamento", video: "video/juliana.mp4", capa: "img/capa-juliana.jpg" }
+      { cliente: "Julianna Macedo", segmento: "Psicóloga", feito: "Reels de posicionamento", video: "video/juliana.mp4", capa: "img/capa-juliana.jpg" }
     ],
-    botao: "Quero um trabalho assim",
-    mensagem: "Oi! Vi os trabalhos no site da Paralelo e quero algo assim para o meu negócio."
+    botao: "Quero vídeos assim",
+    mensagem: "Oi! Vi os vídeos no site da Paralelo e quero algo assim para o meu negócio."
   },
 
   vitrine: {
-    capitulo: "Vitrine",
-    rotulo: "Sua página no ar",
     titulo: "Quem te procura no Google encontra o quê?",
-    texto: "Muita gente conhece seu negócio pelo Instagram e vai embora antes de chamar. A Vitrine é uma página só sua, com o que a pessoa precisa para decidir: o que você faz, seus trabalhos, onde te encontrar e um botão que leva direto para o seu WhatsApp.",
+    texto: "Muita gente conhece seu negócio pelo Instagram e vai embora antes de chamar. A Vitrine é o site que a gente cria para você, com o que a pessoa precisa para decidir: o que você faz, seus trabalhos, onde te encontrar e um botão direto para o seu WhatsApp.",
     inclui: [
-      "Uma página com a cara da sua marca, com animação quando combinar com o seu negócio",
+      "Um site com a cara da sua marca, com animação quando combinar com o seu negócio",
       "Seu perfil no Google criado ou arrumado, para você aparecer nas buscas da sua região",
       "Botões de WhatsApp com mensagem pronta, para a pessoa chamar sem pensar duas vezes",
       "A campanha do mês atualizada na página, todo mês"
     ],
     prova: "Você está dentro de uma Vitrine agora.",
-    provaTexto: "Esta página foi feita pela Paralelo, do desenho à animação. A do seu negócio é criada sob medida, com a sua cara.",
+    provaTexto: "Esta página foi feita pela Paralelo, do desenho à animação. A do seu negócio vai ter a sua cara, não a nossa.",
     botao: "Quero uma Vitrine",
     mensagem: "Oi! Vi o site da Paralelo e quero uma Vitrine para o meu negócio.",
     presente: "No plano Ponto de Partida, a Vitrine vem de presente."
   },
 
   planos: {
-    capitulo: "Planos",
     titulo: "Planos de marketing",
     aPartir: "a partir de",
     preco: "R$ 499,90",
@@ -91,26 +123,26 @@ window.CONTEUDO = {
     itens: [
       {
         nome: "Ponto de Partida",
-        selo: "Vitrine de presente",
+        selo: "Site de presente",
         frase: "Para começar a postar com estratégia.",
-        inclui: ["Análise do seu perfil", "1 dia de gravação por mês", "4 Reels e 4 carrosséis", "Vitrine de presente"],
-        botao: "Quero saber mais",
+        inclui: ["Análise do seu perfil", "1 dia de gravação por mês", "4 Reels e 4 carrosséis", "Vitrine, o seu site, de presente"],
+        botao: "Perguntar o valor",
         mensagem: "Oi! Vi o plano Ponto de Partida no site da Paralelo e quero saber o valor e como funciona."
       },
       {
         nome: "Lado a Lado",
         selo: "",
         frase: "Conteúdo e venda andando juntos.",
-        inclui: ["1 dia de gravação por mês", "8 Reels e 8 carrosséis", "Roteiro de stories toda semana", "Consultoria mensal e revisão das suas conversas", "Vitrine incluída"],
-        botao: "Quero saber mais",
+        inclui: ["1 dia de gravação por mês", "8 Reels e 8 carrosséis", "Roteiro de stories toda semana", "Consultoria mensal e revisão das suas conversas", "Vitrine, o seu site, incluída"],
+        botao: "Perguntar o valor",
         mensagem: "Oi! Vi o plano Lado a Lado no site da Paralelo e quero saber o valor e como funciona."
       },
       {
         nome: "Na Mesma Direção",
         selo: "Poucas vagas",
         frase: "A gente assume suas redes e acompanha sua venda toda semana.",
-        inclui: ["Suas redes completas: posts, stories, comentários e direct", "2 dias de gravação por mês", "12 Reels e 12 carrosséis", "Mentoria de vendas toda semana", "Vitrine incluída"],
-        botao: "Quero saber se tem vaga",
+        inclui: ["Suas redes completas: posts, stories, comentários e direct", "2 dias de gravação por mês", "12 Reels e 12 carrosséis", "Mentoria de vendas toda semana", "Vitrine, o seu site, incluída"],
+        botao: "Perguntar se tem vaga",
         mensagem: "Oi! Vi o plano Na Mesma Direção no site da Paralelo e quero saber se ainda tem vaga para o meu negócio."
       }
     ],
@@ -135,9 +167,8 @@ window.CONTEUDO = {
   },
 
   quemSomos: {
-    capitulo: "Quem somos",
     titulo: "Somos Alex e Samanta.",
-    imagem: "img/quem-somos.jpg",
+    imagem: "img/quem-somos.webp",
     textos: [
       "A Samanta é publicitária há mais de 10 anos e cuida do marketing: posicionamento, criação e o jeito de contar a sua história. O Alex é estrategista comercial e cuida da venda: oferta, atendimento e o que acontece depois que o cliente chama.",
       "Sócios na Paralelo e casados fora dela. Por isso, aqui, trabalhar lado a lado não é força de expressão. A gente atende poucos negócios de cada vez, em Recife e região metropolitana, porque crescer exige mais do que postar: exige estratégia, constância e decisão."
@@ -154,7 +185,6 @@ window.CONTEUDO = {
   ],
 
   contato: {
-    capitulo: "Contato",
     titulo: "Vamos tomar um cafezinho?",
     texto: "Sem pressão e sem compromisso. Você fala do seu negócio, a gente te diz com sinceridade qual plano faz sentido e qual é a condição deste mês.",
     botao: "Marcar um café",
